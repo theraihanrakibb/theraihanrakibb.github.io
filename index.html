@@ -374,8 +374,6 @@
   .live-title{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
   html[lang="zh-CN"] .live-title{font-family:var(--sans)}
   .live-title i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
-  .live-status{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--faint);text-align:right}
-  html[lang="zh-CN"] .live-status{font-family:var(--sans)}
   .live-prs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .live-pr{border-top:1px solid var(--line-soft);padding-top:14px;min-width:0}
   .live-pr a{
@@ -618,7 +616,6 @@
   @media (max-width:620px){
     .live-strip{padding:20px}
     .live-prs{grid-template-columns:1fr;gap:16px}
-    .live-status{margin-left:0;text-align:left;width:100%}
     .demo{padding:26px 22px}
     .demo-readouts{grid-template-columns:1fr;gap:18px}
     .readout .r-value{font-size:34px}
@@ -746,7 +743,6 @@
     <div class="live-strip" id="live-strip">
       <div class="live-head">
         <span class="live-title"><i aria-hidden="true"></i><span id="live-title">Live from GitHub</span></span>
-        <span class="live-status" id="live-status" role="status" aria-live="polite">Checking GitHub…</span>
       </div>
       <div class="live-prs" id="live-prs">
         <div class="live-pr">
@@ -1520,10 +1516,6 @@
   var DYN = {
     en: {
       liveTitle: "Live from GitHub",
-      checking: "Checking GitHub…",
-      liveOk: "Live · fetched just now",
-      livePartial: "Live check partially unavailable · some statuses are last known (Dec 2026)",
-      liveFail: "Live check unavailable · showing last known status (Dec 2026)",
       activity: "Latest public activity",
       activityFallback: "@theraihanrakibb on GitHub ↗",
       updated: "updated {t}",
@@ -1544,10 +1536,6 @@
     },
     zh: {
       liveTitle: "GitHub 实时状态",
-      checking: "正在查询 GitHub…",
-      liveOk: "实时 · 刚刚拉取",
-      livePartial: "实时查询部分不可用 · 部分状态为最近已知状态（2026 年 12 月）",
-      liveFail: "实时查询不可用 · 显示最近已知状态（2026 年 12 月）",
       activity: "最新公开动态",
       activityFallback: "在 GitHub 上查看 @theraihanrakibb ↗",
       updated: "{t}更新",
@@ -1576,8 +1564,7 @@
     { repoLabel: "verl", apiRepo: "volcengine/verl", number: 9035, fallbackState: "review",
       url: "https://github.com/volcengine/verl/pull/9035" }
   ];
-  /* liveState: checking | ok | partial | fail; prData/activityData stay null until fetched */
-  var liveState = "checking";
+  /* prData/activityData stay null until fetched; if the check fails, the last known statuses simply stay */
   var prData = [null, null, null];
   var activityData = null;
 
@@ -1597,10 +1584,6 @@
   function renderLive() {
     var d = DYN[lang];
     document.getElementById("live-title").textContent = d.liveTitle;
-    document.getElementById("live-status").textContent =
-      liveState === "ok" ? d.liveOk :
-      liveState === "partial" ? d.livePartial :
-      liveState === "fail" ? d.liveFail : d.checking;
 
     var wrap = document.getElementById("live-prs");
     wrap.innerHTML = "";
@@ -1714,17 +1697,15 @@
   }
 
   function fetchLive() {
-    if (!window.fetch) { liveState = "fail"; renderLive(); return; }
+    if (!window.fetch) return;
     var jobs = PR_DEFS.map(function (def) {
       return fetchJson("https://api.github.com/repos/" + def.apiRepo + "/pulls/" + def.number);
     });
     jobs.push(fetchJson("https://api.github.com/users/theraihanrakibb/events/public?per_page=30"));
     Promise.allSettled(jobs).then(function (results) {
-      var okCount = 0;
       PR_DEFS.forEach(function (def, idx) {
         var r = results[idx];
         if (r.status === "fulfilled" && r.value && r.value.state) {
-          okCount++;
           prData[idx] = {
             stateKey: r.value.merged_at ? "merged" :
                       r.value.state === "closed" ? "closed" :
@@ -1739,7 +1720,6 @@
           var ev = evResult.value[i];
           var verb = activityVerb(ev);
           if (verb && ev.repo && ev.repo.name) {
-            okCount++;
             var prUrl = ev.payload && ev.payload.pull_request && ev.payload.pull_request.html_url;
             activityData = {
               verb: verb,
@@ -1751,7 +1731,6 @@
           }
         }
       }
-      liveState = okCount === jobs.length ? "ok" : okCount > 0 ? "partial" : "fail";
       renderLive();
     });
   }
