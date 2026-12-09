@@ -462,9 +462,11 @@
   .book-panel .btn{width:100%;justify-content:center}
   .book-tz{color:var(--faint);font-size:13px;line-height:1.6;margin:16px 0 0}
   .book-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);min-height:520px}
-  /* loading note sits behind the iframe: visible while Google Calendar
-     loads (or if it never paints), covered once the calendar renders */
+  /* loading note sits behind the iframe and never intercepts clicks;
+     JS hides it on iframe load or after 2.5s, whichever comes first,
+     so it can never stay over (or show through) the calendar */
   .book-loading{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px 32px;color:var(--muted);font-size:15px;line-height:1.7;pointer-events:none}
+  .book-loading.is-hidden{display:none}
   .book-loading p{margin:0;max-width:26em}
   .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:520px;border:0;background:transparent}
   .book-fallback{color:var(--faint);font-size:14px;margin:14px 2px 0}
@@ -1154,7 +1156,7 @@
         </div>
         <div>
           <div class="book-frame" id="book-frame-wrap">
-            <div class="book-loading" aria-hidden="true">
+            <div class="book-loading" id="book-loading" aria-hidden="true">
               <p data-i18n="book_loading">Loading my live calendar…</p>
             </div>
             <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -1810,8 +1812,26 @@
   fetchLive();
 
   /* Booking calendar: the Google Calendar iframe in the markup loads
-     eagerly on page load and fills its panel; no click or JS needed.
-     The live-page button and fallback line cover a blocked embed. */
+     eagerly on page load and fills its panel. The loading note must
+     never trap or dim it: hide it on the iframe's load event or after
+     a 2.5s timeout, whichever comes first. The timer starts now (not
+     on window load, which a hung iframe could delay forever), and it
+     also covers an iframe that finished loading before this script
+     attached its listener. If the embed fails entirely, the fallback
+     line under the panel covers it, so the note still disappears. */
+  (function () {
+    var frame = document.getElementById("book-frame");
+    var loading = document.getElementById("book-loading");
+    if (!loading) return;
+    var hidden = false;
+    function hideLoading() {
+      if (hidden) return;
+      hidden = true;
+      loading.classList.add("is-hidden");
+    }
+    if (frame) frame.addEventListener("load", hideLoading);
+    setTimeout(hideLoading, 2500);
+  })();
 
   /* ---------------- copy email ---------------- */
   var copyNote = document.getElementById("copy-note");
