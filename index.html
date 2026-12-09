@@ -291,7 +291,7 @@
   .oss-prs{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:3px}
   .oss-prs a{font-family:var(--mono);font-weight:400;font-size:13.5px;color:var(--accent);text-decoration:none;padding:4px 0}
   .oss-prs a:hover{text-decoration:underline}
-  .oss-state{font-family:var(--mono);font-size:13px;color:var(--faint);white-space:nowrap;padding:10px 4px}
+  .oss-state{font-family:var(--mono);font-size:13px;color:var(--faint);padding:10px 4px}
   .oss-actions .oss-state{padding:2px 4px}
   .skip{
     position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);
@@ -340,7 +340,7 @@
   .live-pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
   .state-pill{
     font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.03em;
-    border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);white-space:nowrap;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);line-height:1.4;
   }
   html[lang="zh-CN"] .state-pill{font-family:var(--sans)}
   .state-pill.open{color:var(--good);border-color:var(--good)}
@@ -574,7 +574,7 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">Raihan<span>.</span></a>
+    <a class="brand" href="#top" data-scroll-top>Raihan<span>.</span></a>
     <nav class="links" aria-label="Sections" id="main-nav">
       <a href="#work" data-i18n="nav_work">Work</a>
       <a href="#experience" class="hide-m" data-i18n="nav_exp">Experience</a>
@@ -677,11 +677,11 @@
       <div class="live-prs" id="live-prs">
         <div class="live-pr">
           <a href="https://github.com/kvcache-ai/Mooncake/pull/5755" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5755 ↗</span></a>
-          <div class="live-pr-meta"><span class="state-pill">LGTM · queued</span></div>
+          <div class="live-pr-meta"><span class="state-pill">Maintainer approved · awaiting merge</span></div>
         </div>
         <div class="live-pr">
           <a href="https://github.com/kvcache-ai/Mooncake/pull/5792" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5792 ↗</span></a>
-          <div class="live-pr-meta"><span class="state-pill">LGTM · queued</span></div>
+          <div class="live-pr-meta"><span class="state-pill">Maintainer approved · awaiting merge</span></div>
         </div>
         <div class="live-pr">
           <a href="https://github.com/volcengine/verl/pull/9035" target="_blank" rel="noopener">verl <span class="pr-no">PR #9035 ↗</span></a>
@@ -926,8 +926,8 @@
             <a href="https://github.com/kvcache-ai/Mooncake/pull/5792" target="_blank" rel="noopener">PR #5792 ↗</a>
           </span>
         </h3>
-        <p data-i18n="oss1_p">Transfer Engine work in the KV-cache-centric serving platform. Both PRs are <strong>maintainer-reviewed (LGTM)</strong> and queued behind a related upstream change.</p>
-        <span class="oss-state" data-i18n="oss_state">LGTM · queued</span>
+        <p data-i18n="oss1_p">Transfer Engine work in the KV-cache-centric serving platform. Both PRs have been <strong>reviewed and approved by a maintainer</strong> and are awaiting merge behind a related upstream change.</p>
+        <span class="oss-state" data-i18n="oss_state">Maintainer approved · awaiting merge</span>
       </article>
       <article class="oss-row">
         <h3>verl
@@ -1100,7 +1100,7 @@
     <h2 data-i18n="contact_h">Working on serving systems? <em>Let's compare notes.</em></h2>
     <p data-i18n="contact_p">
       I'm open to full-time ML systems roles and to collaboration on LLM serving, KV-cache
-      architecture, and GPU optimization. Email reaches me fastest. Gmail especially.
+      architecture, and GPU optimization. Email reaches me fastest.
     </p>
 
     <div class="emails">
@@ -1110,14 +1110,9 @@
         <button class="copy-btn" type="button" data-copy="raihanrakib.143@gmail.com" data-i18n="copy">Copy</button>
       </div>
       <div class="email-row">
-        <span class="email-label">Hotmail</span>
-        <a class="email-addr" href="mailto:raihanrakib.143@hotmail.com">raihanrakib.143@hotmail.com</a>
-        <button class="copy-btn" type="button" data-copy="raihanrakib.143@hotmail.com" data-i18n="copy2">Copy</button>
-      </div>
-      <div class="email-row">
-        <span class="email-label" data-i18n="nwpu_label">NWPU (university)</span>
+        <span class="email-label" data-i18n="nwpu_label">NWPU (university, alternative)</span>
         <a class="email-addr" href="mailto:raihan@mail.nwpu.edu.cn">raihan@mail.nwpu.edu.cn</a>
-        <button class="copy-btn" type="button" data-copy="raihan@mail.nwpu.edu.cn" data-i18n="copy3">Copy</button>
+        <button class="copy-btn" type="button" data-copy="raihan@mail.nwpu.edu.cn" data-i18n="copy2">Copy</button>
       </div>
     </div>
 
@@ -1133,7 +1128,7 @@
   <footer>
     <span>© 2026 Md Rakibul Islam Raihan</span>
     <span class="mono" data-i18n="footer_mono">LLM inference · KV cache · GPU kernels</span>
-    <a href="#top" data-i18n="back_top">Back to top ↑</a>
+    <a href="#top" data-scroll-top data-i18n="back_top">Back to top ↑</a>
   </footer>
 </main>
 
@@ -1213,8 +1208,8 @@
     q_p2: "在为它构建调度器之前，我想先测量这个问题是否真实存在。计划是先做出可运行的 SGLang + Mooncake 系统，再写论文。此前的工作包括：硕士论文的多模态深度伪造检测（EfficientNet + FFT、MFCC 与 Transformer 融合），以及本科论文中基于 Spark 与 CKKS 同态加密的分布式机密查询处理。",
     oss_no: "04 / 开源", oss_h: "在上游公开贡献",
     oss_p: "为我每天使用的推理服务栈做贡献。PR 的实时状态在本页顶部，打开页面时直接从 GitHub 拉取。",
-    oss1_p: "Transfer Engine 相关工作，服务于以 KV 缓存为中心的推理平台。两个 PR 均已获得<strong>维护者评审通过（LGTM）</strong>，正排队等待一项相关的上游变更。",
-    oss_state: "已获 LGTM · 待合并", oss_state2: "评审中",
+    oss1_p: "Transfer Engine 相关工作，服务于以 KV 缓存为中心的推理平台。两个 PR 均已<strong>通过维护者评审并获批准</strong>，正等待一项相关的上游变更后合并。",
+    oss_state: "维护者已批准 · 待合并", oss_state2: "评审中",
     oss2_p: "修复了 abort 被取消后 SGLang rollout 服务器的生成门永久关闭、导致后续 <strong>generate()</strong> 调用死锁的问题。新增失败暂停后的恢复处理、快速失败标志与回归测试。",
     oss3_p: "为全部七种 KV 缓存淘汰优先级策略（LRU、FIFO、LFU、MRU、FILO、Priority、SLRU）编写不依赖服务器的单元测试，覆盖排序、并列处理与 SLRU 分段。",
     oss_view: "查看 PR ↗", oss_view2: "查看 PR ↗",
@@ -1233,9 +1228,9 @@
     edu2_meta: "2020 — 2024 · GPA 85/100 · 专业前 5%",
     honors: "<b>荣誉：</b>中国政府奖学金 · 校长奖学金 · Wu Yajun 奖学金 · 最佳论文奖 · 优秀毕业生 · 黑客松获胜者",
     contact_h: "在做推理服务系统？<em>一起聊聊。</em>",
-    contact_p: "我正在寻找 ML 系统方向的全职岗位，也欢迎就大模型推理服务、KV 缓存架构与 GPU 优化开展合作。发邮件回复最快。尤其是 Gmail。",
-    badge_rec: "推荐", copy: "复制", copy2: "复制", copy3: "复制",
-    nwpu_label: "西北工业大学（学校邮箱）",
+    contact_p: "我正在寻找 ML 系统方向的全职岗位，也欢迎就大模型推理服务、KV 缓存架构与 GPU 优化开展合作。发邮件回复最快。",
+    badge_rec: "推荐", copy: "复制", copy2: "复制",
+    nwpu_label: "西北工业大学（学校邮箱，备用）",
     book: "预约通话 ↗",
     nav_book: "预约通话", nav_notes: "随记",
     book_no: "07 / 预约",
@@ -1440,7 +1435,7 @@
       justNow: "just now",
       ago: "{n} {unit} ago",
       units: [["minute", "minutes"], ["hour", "hours"], ["day", "days"], ["month", "months"], ["year", "years"]],
-      states: { open: "Open", merged: "Merged", closed: "Closed", draft: "Draft", lgtm: "LGTM · queued", review: "in review" },
+      states: { open: "Open", merged: "Merged", closed: "Closed", draft: "Draft", approved: "Maintainer approved · awaiting merge", review: "in review" },
       verbs: {
         push: "Pushed to", prOpened: "Opened a PR in", prClosed: "Closed a PR in",
         prReopened: "Reopened a PR in", prMerged: "Merged a PR in",
@@ -1464,7 +1459,7 @@
       justNow: "刚刚",
       ago: "{n} {unit}前",
       units: [["分钟", "分钟"], ["小时", "小时"], ["天", "天"], ["个月", "个月"], ["年", "年"]],
-      states: { open: "开放中", merged: "已合并", closed: "已关闭", draft: "草稿", lgtm: "已获 LGTM · 待合并", review: "评审中" },
+      states: { open: "开放中", merged: "已合并", closed: "已关闭", draft: "草稿", approved: "维护者已批准 · 待合并", review: "评审中" },
       verbs: {
         push: "推送至", prOpened: "在以下仓库打开了 PR：", prClosed: "在以下仓库关闭了 PR：",
         prReopened: "在以下仓库重新打开了 PR：", prMerged: "在以下仓库合并了 PR：",
@@ -1479,9 +1474,9 @@
   };
 
   var PR_DEFS = [
-    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5755, fallbackState: "lgtm",
+    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5755, fallbackState: "approved",
       url: "https://github.com/kvcache-ai/Mooncake/pull/5755" },
-    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5792, fallbackState: "lgtm",
+    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5792, fallbackState: "approved",
       url: "https://github.com/kvcache-ai/Mooncake/pull/5792" },
     { repoLabel: "verl", apiRepo: "volcengine/verl", number: 9035, fallbackState: "review",
       url: "https://github.com/volcengine/verl/pull/9035" }
@@ -1770,6 +1765,26 @@
       if (el) observer.observe(el);
     });
   }
+
+  /* ---------------- back to top without touching the URL ----------------
+     The logo and footer link keep href="#top" as a no-JS fallback and stay
+     keyboard-focusable; with JS, the click is intercepted so no "#top"
+     fragment ever lands in the address bar. */
+  function clearFragment() {
+    if (!window.location.hash) return;
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+  if (window.location.hash === "#top") clearFragment();
+  Array.prototype.slice.call(document.querySelectorAll("[data-scroll-top]")).forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      clearFragment();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
 })();
 </script>
 </body>
