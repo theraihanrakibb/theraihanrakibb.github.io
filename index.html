@@ -840,7 +840,8 @@
           <ul>
             <li data-i18n="w2_l1">RDMA data movement across <strong>three memory tiers</strong></li>
             <li data-i18n="w2_l2">KV offloading for <strong>agentic RL rollouts</strong></li>
-            <li data-i18n="w2_l3">Advised by <a class="person-link nb" href="http://madsys.cs.tsinghua.edu.cn/~zhangmx/" target="_blank" rel="noopener">Prof. Mingxing Zhang</a> <span class="nb">· Technical mentor: <a class="person-link" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener">Dr. Ke Yang</a></span></li>
+            <li data-i18n="w2_l3">Advised by <a class="person-link nb" href="http://madsys.cs.tsinghua.edu.cn/~zhangmx/" target="_blank" rel="noopener">Prof. Mingxing Zhang</a></li>
+            <li data-i18n="w2_l4">Technical mentor: <a class="person-link nb" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener">Dr. Ke Yang</a></li>
           </ul>
         </article>
 
@@ -855,6 +856,7 @@
             <li data-i18n="w3_l1"><strong>CUDA / Triton</strong> kernel development and tuning</li>
             <li data-i18n="w3_l2">FP8 and FP4 quantization paths</li>
             <li data-i18n="w3_l3">Advised by <a class="person-link nb" href="https://www.cs.sjtu.edu.cn/~leng-jw/" target="_blank" rel="noopener">Prof. Jingwen Leng</a></li>
+            <li data-i18n="w3_l4">Research mentor: Weiming Hu</li>
           </ul>
         </article>
       </div>
@@ -878,7 +880,7 @@
             <li data-i18n="j1_l2">Optimizing the C++ Transfer Engine for RDMA-based movement across GPU/CPU/SSD tiers</li>
             <li data-i18n="j1_l3">Investigating KV-cache offloading for agentic RL rollouts: tree-structured prefix reuse and memory management</li>
           </ul>
-          <p class="advisor" data-i18n="j1_adv">Advisor: <a class="person-link" href="http://madsys.cs.tsinghua.edu.cn/~zhangmx/" target="_blank" rel="noopener">Prof. Mingxing Zhang</a> · Technical mentor: <a class="person-link" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener">Dr. Ke Yang</a></p>
+          <p class="advisor" data-i18n="j1_adv">Advisor: <a class="person-link" href="http://madsys.cs.tsinghua.edu.cn/~zhangmx/" target="_blank" rel="noopener">Prof. Mingxing Zhang</a><br />Technical mentor: <a class="person-link" href="https://github.com/kvcache-ai/Mooncake" target="_blank" rel="noopener">Dr. Ke Yang</a></p>
         </div>
       </article>
 
@@ -891,7 +893,7 @@
             <li data-i18n="j2_l1">Hardware–software co-design and low-bit LLM inference in FP8/FP4</li>
             <li data-i18n="j2_l2">Developing and optimizing <strong>CUDA/Triton kernels</strong> for memory/compute trade-offs</li>
           </ul>
-          <p class="advisor" data-i18n="j2_adv">Advised by <a class="person-link" href="https://www.cs.sjtu.edu.cn/~leng-jw/" target="_blank" rel="noopener">Prof. Jingwen Leng</a> and Weiming Hu</p>
+          <p class="advisor" data-i18n="j2_adv">Advised by <a class="person-link" href="https://www.cs.sjtu.edu.cn/~leng-jw/" target="_blank" rel="noopener">Prof. Jingwen Leng</a><br />Research mentor: Weiming Hu</p>
         </div>
       </article>
 
@@ -1238,13 +1240,15 @@
     w2_p: "Mooncake 是以 KV 缓存为中心的分离式推理服务平台。我负责 C++ Transfer Engine，通过 RDMA 在 GPU、CPU 与 SSD 三级存储间搬运 KV 数据，并研究智能体强化学习 rollout 中树形前缀复用的行为。",
     w2_l1: "跨<strong>三级存储</strong>的 RDMA 数据搬运",
     w2_l2: "面向<strong>智能体强化学习 rollout</strong> 的 KV 卸载",
-    w2_l3: "导师：<a class=\"person-link nb\" href=\"http://madsys.cs.tsinghua.edu.cn/~zhangmx/\" target=\"_blank\" rel=\"noopener\">Prof. Mingxing Zhang</a> <span class=\"nb\">· 技术导师：<a class=\"person-link\" href=\"https://github.com/kvcache-ai/Mooncake\" target=\"_blank\" rel=\"noopener\">Dr. Ke Yang</a></span>",
+    w2_l3: "导师：<a class=\"person-link nb\" href=\"http://madsys.cs.tsinghua.edu.cn/~zhangmx/\" target=\"_blank\" rel=\"noopener\">Prof. Mingxing Zhang</a>",
+    w2_l4: "技术导师：<a class=\"person-link nb\" href=\"https://github.com/kvcache-ai/Mooncake\" target=\"_blank\" rel=\"noopener\">Dr. Ke Yang</a>",
     w3_tag: "<a class=\"org-link\" href=\"https://github.com/SJTU-ReArch-Group\" target=\"_blank\" rel=\"noopener\">上海交通大学 ReArch 实验室</a> · 研究",
     w3_h: "低比特推理内核",
     w3_p: "面向 FP8/FP4 推理的软硬件协同设计：用 CUDA 与 Triton 内核有意识地在内存与算力之间做取舍，而不是凭运气。",
     w3_l1: "<strong>CUDA / Triton</strong> 内核开发与调优",
     w3_l2: "FP8 与 FP4 量化路径",
     w3_l3: "导师：<a class=\"person-link nb\" href=\"https://www.cs.sjtu.edu.cn/~leng-jw/\" target=\"_blank\" rel=\"noopener\">Prof. Jingwen Leng</a>",
+    w3_l4: "研究导师：Weiming Hu",
     exp_no: "02 / 经历", exp_h: "工作经历",
     j1_when: "2026 年 11 月 — 至今<br />远程",
     j1_h: "大模型推理分布式系统研发实习生",
@@ -1252,13 +1256,13 @@
     j1_l1: "参与开源项目 <strong>Mooncake</strong> 的核心开发，该项目是以 KV 缓存为中心的大模型分离式推理服务平台",
     j1_l2: "优化 C++ Transfer Engine，实现跨 GPU/CPU/SSD 三级存储的 RDMA 数据搬运",
     j1_l3: "研究面向智能体强化学习 rollout 的 KV 缓存卸载：树形前缀复用与内存管理",
-    j1_adv: "导师：<a class=\"person-link\" href=\"http://madsys.cs.tsinghua.edu.cn/~zhangmx/\" target=\"_blank\" rel=\"noopener\">Prof. Mingxing Zhang</a> · 技术导师：<a class=\"person-link\" href=\"https://github.com/kvcache-ai/Mooncake\" target=\"_blank\" rel=\"noopener\">Dr. Ke Yang</a>",
+    j1_adv: "导师：<a class=\"person-link\" href=\"http://madsys.cs.tsinghua.edu.cn/~zhangmx/\" target=\"_blank\" rel=\"noopener\">Prof. Mingxing Zhang</a><br />技术导师：<a class=\"person-link\" href=\"https://github.com/kvcache-ai/Mooncake\" target=\"_blank\" rel=\"noopener\">Dr. Ke Yang</a>",
     j2_when: "2026 年 11 月 — 至今<br />远程",
     j2_h: "研究实习生",
     j2_org: "<a class=\"org-link\" href=\"https://github.com/SJTU-ReArch-Group\" target=\"_blank\" rel=\"noopener\">上海交通大学 ReArch 实验室</a>",
     j2_l1: "FP8/FP4 低比特大模型推理的软硬件协同设计",
     j2_l2: "开发并优化 <strong>CUDA/Triton 内核</strong>，权衡内存与算力",
-    j2_adv: "导师：<a class=\"person-link\" href=\"https://www.cs.sjtu.edu.cn/~leng-jw/\" target=\"_blank\" rel=\"noopener\">Prof. Jingwen Leng</a> 与 Weiming Hu",
+    j2_adv: "导师：<a class=\"person-link\" href=\"https://www.cs.sjtu.edu.cn/~leng-jw/\" target=\"_blank\" rel=\"noopener\">Prof. Jingwen Leng</a><br />研究导师：Weiming Hu",
     j3_when: "2026 年 4 月 — 2026 年 6 月<br />深圳",
     j3_h: "技术人员",
     j3_l1: "基于 Mooncake RDMA 为 Qwen3.5/3.6-27B 在 32K+ 上下文下构建三级 KV 缓存卸载：<strong>TTFT 降低 8.3 倍，命中率 92%</strong>",
