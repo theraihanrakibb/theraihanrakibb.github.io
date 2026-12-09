@@ -448,8 +448,11 @@
   .note-row p strong{color:var(--ink);font-weight:600}
 
   /* booking */
-  .booking{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
-  .book-panel{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--bg-2)}
+  /* left card and calendar panel are equal columns stretched to the
+     same height; the fallback line sits in its own row under the
+     calendar so it does not throw the two cards out of alignment */
+  .booking{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:14px 36px;align-items:stretch}
+  .book-panel{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--bg-2);height:100%;display:flex;flex-direction:column}
   .book-live{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:16px}
   html[lang="zh-CN"] .book-live{font-family:var(--sans)}
   .book-live i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
@@ -460,19 +463,19 @@
   .book-facts dt{color:var(--faint);font-size:13.5px;flex:none}
   .book-facts dd{margin:0;color:var(--ink);font-size:14.5px;font-weight:500;text-align:right}
   .book-panel .btn{width:100%;justify-content:center}
-  .book-tz{color:var(--faint);font-size:13px;line-height:1.6;margin:16px 0 0}
-  .book-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);min-height:520px}
+  .book-tz{color:var(--faint);font-size:13px;line-height:1.6;margin:auto 0 0;padding-top:16px}
+  .book-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);min-height:520px;height:100%}
   /* loading note sits behind the iframe and never intercepts clicks;
      JS hides it on iframe load or after 2.5s, whichever comes first,
      so it can never stay over (or show through) the calendar */
   .book-loading{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px 32px;color:var(--muted);font-size:15px;line-height:1.7;pointer-events:none}
   .book-loading.is-hidden{display:none}
   .book-loading p{margin:0;max-width:26em}
-  .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:520px;border:0;background:transparent}
-  .book-fallback{color:var(--faint);font-size:14px;margin:14px 2px 0}
+  .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:520px;border:0;background:transparent}
+  .book-fallback{grid-column:2;color:var(--faint);font-size:14px;margin:0 2px}
   .book-fallback a{color:var(--accent);text-decoration:none;font-weight:500}
   .book-fallback a:hover{text-decoration:underline}
-  html[data-theme="light"] .book-panel{box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18)}
+  html[data-theme="light"] .book-panel,html[data-theme="light"] .book-frame{box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18)}
 
   /* contact */
   .contact{padding:110px 0 0}
@@ -530,7 +533,8 @@
     .work-row{grid-template-columns:1fr;gap:14px}
     .work-row .idx{display:none}
     .cols{grid-template-columns:1fr 1fr}
-    .booking{grid-template-columns:1fr}
+    .booking{grid-template-columns:1fr;grid-template-rows:auto;gap:20px}
+    .book-fallback{grid-column:auto;margin-top:-6px}
     nav.links a.hide-m{display:none}
     .oss-row{grid-template-columns:150px minmax(0,1fr) 170px;gap:24px}
   }
@@ -1154,15 +1158,13 @@
           <a class="btn primary" href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_btn">Open live booking page ↗</a>
           <p class="book-tz" data-i18n="book_tz">My hours are Asia/Shanghai. The booking calendar converts them to your own timezone when you pick a slot.</p>
         </div>
-        <div>
-          <div class="book-frame" id="book-frame-wrap">
-            <div class="book-loading" id="book-loading" aria-hidden="true">
-              <p data-i18n="book_loading">Loading my live calendar…</p>
-            </div>
-            <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="book-frame" id="book-frame-wrap">
+          <div class="book-loading" id="book-loading" aria-hidden="true">
+            <p data-i18n="book_loading">Loading my live calendar…</p>
           </div>
-          <p class="book-fallback"><span data-i18n="book_fallback">Calendar not showing?</span> <a href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_fallback_link">Book on the live page instead ↗</a></p>
+          <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
+        <p class="book-fallback"><span data-i18n="book_fallback">Calendar not showing?</span> <a href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_fallback_link">Book on the live page instead ↗</a></p>
       </div>
     </div>
   </section>
