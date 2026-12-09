@@ -459,14 +459,12 @@
   .book-facts dd{margin:0;color:var(--ink);font-size:14.5px;font-weight:500;text-align:right}
   .book-panel .btn{width:100%;justify-content:center}
   .book-tz{color:var(--faint);font-size:13px;line-height:1.6;margin:16px 0 0}
-  .book-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);min-height:340px;transition:min-height .3s ease}
-  .book-frame.loaded{min-height:660px}
-  .book-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:36px 32px;color:var(--muted);font-size:15px;line-height:1.7}
+  .book-frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);min-height:660px}
+  /* loading note sits behind the iframe: visible while Google Calendar
+     loads (or if it never paints), covered once the calendar renders */
+  .book-loading{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px 32px;color:var(--muted);font-size:15px;line-height:1.7;pointer-events:none}
   .book-loading p{margin:0;max-width:26em}
-  .book-loading .btn{justify-content:center}
-  .book-frame.loaded .book-loading{display:none}
-  .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:340px;border:0;background:transparent;opacity:0;transition:opacity .3s ease}
-  .book-frame.loaded iframe{height:660px;opacity:1}
+  .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:660px;border:0;background:transparent}
   .book-fallback{color:var(--faint);font-size:14px;margin:14px 2px 0}
   .book-fallback a{color:var(--accent);text-decoration:none;font-weight:500}
   .book-fallback a:hover{text-decoration:underline}
@@ -558,8 +556,8 @@
     .oss-state{padding-left:0}
     .edu{grid-template-columns:1fr}
     .booking{grid-template-columns:1fr}
-    .book-frame.loaded{min-height:620px}
-    .book-frame.loaded iframe{height:620px}
+    .book-frame{min-height:620px}
+    .book-frame iframe{height:620px}
     .paper,.question{padding:26px 22px}
     .ledger-panel{padding:26px 22px 30px}
     .ledger-tabs button{flex:1 1 40%;border-bottom:1px solid var(--line-soft)}
@@ -1154,12 +1152,10 @@
         </div>
         <div>
           <div class="book-frame" id="book-frame-wrap">
-            <div class="book-loading">
-              <p data-i18n="book_loading">Pick a free slot on my live calendar.</p>
-              <a class="btn primary" href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_loading_btn">Open live booking page ↗</a>
-              <button class="btn" type="button" id="book-show-btn" data-i18n="book_show_btn">Show calendar here</button>
+            <div class="book-loading" aria-hidden="true">
+              <p data-i18n="book_loading">Loading my live calendar…</p>
             </div>
-            <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <p class="book-fallback"><span data-i18n="book_fallback">Calendar not showing?</span> <a href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_fallback_link">Book on the live page instead ↗</a></p>
         </div>
@@ -1322,9 +1318,7 @@
     book_f5: "可预约范围", book_f5v: "未来 60 天内",
     book_btn: "打开实时预约页面 ↗",
     book_tz: "我的可预约时间以亚洲/上海时区为准。选择时段时，预约日历会自动换算成你所在的时区。",
-    book_loading: "在我的实时日历上选择一个空闲时段。",
-    book_show_btn: "在此处显示日历",
-    book_loading_btn: "打开实时预约页面 ↗",
+    book_loading: "正在加载我的实时日历…",
     book_fallback: "日历没有显示？",
     book_fallback_link: "改在实时页面预约 ↗",
     demo_h: "拖动并发，看看哪些是实测的。",
@@ -1813,19 +1807,9 @@
   applyLang(lang, false);
   fetchLive();
 
-  /* ---------------- booking calendar panel ----------------
-     The panel stays compact with a centered call to action until the
-     visitor asks to see the calendar inline. A cross-origin embed
-     cannot confirm it rendered usable content (a blocked load still
-     fires "load"), so expanding on load alone could leave a huge
-     blank box; expanding on request never does. */
-  var bookWrap = document.getElementById("book-frame-wrap");
-  var bookShowBtn = document.getElementById("book-show-btn");
-  if (bookWrap && bookShowBtn) {
-    bookShowBtn.addEventListener("click", function () {
-      bookWrap.classList.add("loaded");
-    });
-  }
+  /* Booking calendar: the Google Calendar iframe in the markup loads
+     eagerly on page load and fills its panel; no click or JS needed.
+     The live-page button and fallback line cover a blocked embed. */
 
   /* ---------------- copy email ---------------- */
   var copyNote = document.getElementById("copy-note");
