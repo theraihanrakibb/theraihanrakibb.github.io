@@ -187,8 +187,34 @@
   /* portrait sits vertically centered against the taller hero text
      column, so the space above and below it stays balanced */
   figure.portrait{margin:0;max-width:360px;justify-self:end;align-self:center;width:100%}
-  .portrait-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e9e7e0}
-  .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:top center}
+  /* no frame panel: the photo's white studio background fades out at
+     the edges (mask below) straight into the page background, so it
+     belongs on the dark theme instead of sitting on it like a sticker.
+     The fade only touches the outer strips; face and hair stay sharp. */
+  .portrait-frame{border-radius:10px;overflow:hidden;background:transparent}
+  .portrait-frame img{
+    display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:top center;
+    filter:sepia(.12) saturate(.92) brightness(.97) contrast(1.02);
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),
+      linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),
+      linear-gradient(to bottom,transparent 0,#000 5%,#000 88%,transparent 100%);
+    mask-composite:intersect;
+  }
+  /* light theme: page bg is already close to the photo's, so a gentler
+     fade and a lighter grade keep it neat without washing it out */
+  html[data-theme="light"] .portrait-frame img{
+    filter:sepia(.06) saturate(.97);
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%),
+      linear-gradient(to bottom,transparent 0,#000 3%,#000 94%,transparent 100%);
+    mask-image:
+      linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%),
+      linear-gradient(to bottom,transparent 0,#000 3%,#000 94%,transparent 100%);
+  }
   figcaption{
     display:flex;flex-direction:column;gap:5px;padding:14px 2px 0;
     font-size:13.5px;color:var(--faint);line-height:1.5;
@@ -323,7 +349,6 @@
   html[data-theme="light"] .ledger,html[data-theme="light"] .paper{
     box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18);
   }
-  html[data-theme="light"] .portrait-frame{box-shadow:0 12px 32px -18px rgba(28,27,24,.25)}
   html[lang="zh-CN"] .oss-state{font-family:var(--sans)}
 
   /* skills + education */
@@ -449,9 +474,8 @@
 
   /* booking */
   /* left card and calendar panel are equal columns stretched to the
-     same height; the fallback line sits in its own row under the
-     calendar so it does not throw the two cards out of alignment */
-  .booking{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:14px 36px;align-items:stretch}
+     same height */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch}
   .book-panel{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--bg-2);height:100%;display:flex;flex-direction:column}
   .book-live{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:16px}
   html[lang="zh-CN"] .book-live{font-family:var(--sans)}
@@ -472,9 +496,6 @@
   .book-loading.is-hidden{display:none}
   .book-loading p{margin:0;max-width:26em}
   .book-frame iframe{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:520px;border:0;background:transparent}
-  .book-fallback{grid-column:2;color:var(--faint);font-size:14px;margin:0 2px}
-  .book-fallback a{color:var(--accent);text-decoration:none;font-weight:500}
-  .book-fallback a:hover{text-decoration:underline}
   html[data-theme="light"] .book-panel,html[data-theme="light"] .book-frame{box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18)}
 
   /* contact */
@@ -533,8 +554,7 @@
     .work-row{grid-template-columns:1fr;gap:14px}
     .work-row .idx{display:none}
     .cols{grid-template-columns:1fr 1fr}
-    .booking{grid-template-columns:1fr;grid-template-rows:auto;gap:20px}
-    .book-fallback{grid-column:auto;margin-top:-6px}
+    .booking{grid-template-columns:1fr;gap:20px}
     nav.links a.hide-m{display:none}
     .oss-row{grid-template-columns:150px minmax(0,1fr) 170px;gap:24px}
   }
@@ -609,7 +629,7 @@
   }
   @media print{
     .live-strip,.demo{display:none}
-    header.nav,.hero-actions,.contact-actions,.copy-btn,.skip,.book-frame,.book-fallback{display:none}
+    header.nav,.hero-actions,.contact-actions,.copy-btn,.skip,.book-frame{display:none}
     body{background:#fff;color:#111}
     section{padding-top:40px}
     .sec-body{margin-left:0}
@@ -1164,7 +1184,6 @@
           </div>
           <iframe id="book-frame" title="Book time with me — live Google Calendar booking" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3jCAwBW87MdnaG4G1zXp210KesFsihpbz8wTzJUVFV1aJ7Xjb33bTt2AbIY8suI50RBrAm7dkX?gv=true" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <p class="book-fallback"><span data-i18n="book_fallback">Calendar not showing?</span> <a href="https://calendar.app.google/8dH4YtabDB6hqDPm7" target="_blank" rel="noopener" data-i18n="book_fallback_link">Book on the live page instead ↗</a></p>
       </div>
     </div>
   </section>
@@ -1325,8 +1344,6 @@
     book_btn: "打开实时预约页面 ↗",
     book_tz: "我的可预约时间以北京时间为准。选择时段时，预约日历会自动换算成你所在的时区。",
     book_loading: "正在加载我的实时日历…",
-    book_fallback: "日历没有显示？",
-    book_fallback_link: "改在实时页面预约 ↗",
     demo_h: "拖动并发，看看哪些是实测的。",
     demo_setup: "DeepSeek-V3.2 FP8 · 8× H200",
     demo_label: "并发", demo_unit: "个在途请求",
