@@ -184,7 +184,9 @@
   .now p{margin:0;font-size:15px;color:var(--muted)}
   .now p strong{color:var(--ink);font-weight:600}
 
-  figure.portrait{margin:0;max-width:360px;justify-self:end;width:100%}
+  /* portrait sits vertically centered against the taller hero text
+     column, so the space above and below it stays balanced */
+  figure.portrait{margin:0;max-width:360px;justify-self:end;align-self:center;width:100%}
   .portrait-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e9e7e0}
   .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:top center}
   figcaption{
@@ -514,7 +516,7 @@
 
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:48px}
-    figure.portrait{max-width:330px;justify-self:start}
+    figure.portrait{max-width:330px;justify-self:start;align-self:start}
     .evidence-grid{grid-template-columns:1fr 1fr}
     .metric{padding:26px 22px}
     .metric:nth-child(odd){border-left:none;padding-left:0}
