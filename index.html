@@ -88,7 +88,8 @@
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   /* justified body copy (headings, labels, and controls stay left-aligned) */
   .lede,.now p,.sec-head p,.ledger-panel p,.work-row p,.work-row li,
-  .job li,.paper p,.question p,.oss-row p,.edu p,.honors,.contact > p,.book-intro{
+  .job li,.paper p,.question p,.oss-row p,.edu p,.honors,.contact > p,.book-intro,
+  .demo-note,.note-row p{
     text-align:justify;text-justify:inter-word;hyphens:auto;
   }
   /* ---------- nav ---------- */
@@ -317,6 +318,113 @@
   .honors{margin-top:40px;color:var(--faint);font-size:14.5px;line-height:1.9}
   .honors b{color:var(--muted);font-weight:600}
 
+  /* live GitHub status strip */
+  .live-strip{
+    margin-top:28px;border:1px solid var(--line);border-radius:12px;
+    background:var(--bg-2);padding:22px 26px 20px;
+  }
+  .live-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:18px}
+  .live-title{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
+  html[lang="zh-CN"] .live-title{font-family:var(--sans)}
+  .live-title i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
+  .live-status{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--faint);text-align:right}
+  html[lang="zh-CN"] .live-status{font-family:var(--sans)}
+  .live-prs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .live-pr{border-top:1px solid var(--line-soft);padding-top:14px;min-width:0}
+  .live-pr a{
+    font-weight:600;font-size:15.5px;text-decoration:none;display:inline-block;padding:4px 0;
+  }
+  .live-pr a:hover{color:var(--accent);text-decoration:underline}
+  .live-pr a .pr-no{font-family:var(--mono);font-weight:400;font-size:13.5px;color:var(--faint)}
+  .live-pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
+  .state-pill{
+    font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.03em;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);white-space:nowrap;
+  }
+  html[lang="zh-CN"] .state-pill{font-family:var(--sans)}
+  .state-pill.open{color:var(--good);border-color:var(--good)}
+  .state-pill.merged{color:var(--accent);border-color:var(--accent)}
+  .live-updated{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+  html[lang="zh-CN"] .live-updated{font-family:var(--sans)}
+  .live-activity{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);
+    font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;
+  }
+  .live-activity .act-label{font-family:var(--mono);font-size:12.5px;color:var(--faint);flex:none}
+  html[lang="zh-CN"] .live-activity .act-label{font-family:var(--sans)}
+  .live-activity a{color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:13.5px;word-break:break-all}
+  .live-activity a:hover{text-decoration:underline}
+  html[data-theme="light"] .live-strip{
+    box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18);
+  }
+
+  /* interactive concurrency demo */
+  .demo{
+    margin-top:28px;border:1px solid var(--line);border-radius:12px;
+    background:var(--bg-2);padding:32px 36px 30px;
+  }
+  html[data-theme="light"] .demo{
+    box-shadow:0 1px 2px rgba(28,27,24,.05),0 12px 32px -18px rgba(28,27,24,.18);
+  }
+  .demo-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:8px}
+  .demo-head h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:0}
+  .demo-setup{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  html[lang="zh-CN"] .demo-setup{font-family:var(--sans)}
+  .demo-control{margin:26px 0 6px}
+  .demo-control-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+  .demo-control-top label{font-weight:600;font-size:15px}
+  .conc-value{font-family:var(--mono);font-size:15px;color:var(--muted)}
+  .conc-value b{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink);line-height:1}
+  input[type="range"].conc-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type="range"].conc-slider::-webkit-slider-runnable-track{
+    height:8px;border-radius:4px;
+    background:linear-gradient(to right,var(--track) 0,var(--track) 12.5%,var(--accent-bg) 12.5%,var(--accent-bg) 25%,var(--track) 25%,var(--track) 100%);
+  }
+  input[type="range"].conc-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:var(--ink);border:3px solid var(--bg-2);box-shadow:0 0 0 1.5px var(--faint);margin-top:-9px;
+  }
+  input[type="range"].conc-slider::-moz-range-track{
+    height:8px;border-radius:4px;
+    background:linear-gradient(to right,var(--track) 0,var(--track) 12.5%,var(--accent-bg) 12.5%,var(--accent-bg) 25%,var(--track) 25%,var(--track) 100%);
+  }
+  input[type="range"].conc-slider::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:var(--ink);
+    border:3px solid var(--bg-2);box-shadow:0 0 0 1.5px var(--faint);
+  }
+  .conc-ticks{position:relative;height:34px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+  html[lang="zh-CN"] .conc-ticks{font-family:var(--sans)}
+  .conc-ticks span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.45}
+  .conc-ticks span:first-child{transform:none;text-align:left}
+  .conc-ticks span:last-child{transform:translateX(-100%);text-align:right}
+  .conc-ticks .tick-measured{color:var(--accent)}
+  .demo-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+  .readout{border-top:1px solid var(--line-soft);padding-top:16px;min-width:0}
+  .readout .r-label{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .kind-badge{
+    font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--faint);white-space:nowrap;
+  }
+  html[lang="zh-CN"] .kind-badge{font-family:var(--sans);letter-spacing:.08em}
+  .kind-badge.measured{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
+  .readout .r-value{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1.15;margin:8px 0 12px;color:var(--ink)}
+  .readout .r-value small{font-size:17px;color:var(--faint);font-family:var(--mono)}
+  .demo-note{color:var(--muted);font-size:14.5px;margin:26px 0 0;max-width:52em}
+  .demo-note strong{color:var(--ink);font-weight:600}
+
+  /* notes */
+  .note-row{
+    display:grid;grid-template-columns:56px minmax(0,.85fr) minmax(0,1.15fr);gap:32px;
+    padding:34px 0;border-top:1px solid var(--line-soft);
+  }
+  .note-row:last-child{border-bottom:1px solid var(--line-soft)}
+  .note-row .idx{font-family:var(--mono);font-size:13px;color:var(--faint);padding-top:8px}
+  .note-row h3{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.22;margin:0}
+  .note-row p{color:var(--muted);margin:0;font-size:16px}
+  .note-row p strong{color:var(--ink);font-weight:600}
+
   /* booking */
   .booking{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
   .book-panel{border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--bg-2)}
@@ -433,7 +541,27 @@
     .bar-fill{transition:none}
     body{transition:none}
   }
+  @media (max-width:1100px){
+    nav.links a{padding:9px 8px;font-size:14px}
+  }
+  @media (max-width:960px){
+    .note-row{grid-template-columns:1fr;gap:14px}
+    .note-row .idx{display:none}
+  }
+  @media (max-width:620px){
+    .live-strip{padding:20px}
+    .live-prs{grid-template-columns:1fr;gap:16px}
+    .live-status{margin-left:0;text-align:left;width:100%}
+    .demo{padding:26px 22px}
+    .demo-readouts{grid-template-columns:1fr;gap:18px}
+    .readout .r-value{font-size:34px}
+    .conc-ticks .tick-hide-s{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .live-title i{animation:none}
+  }
   @media print{
+    .live-strip,.demo{display:none}
     header.nav,.hero-actions,.contact-actions,.copy-btn,.skip,.book-frame,.book-fallback{display:none}
     body{background:#fff;color:#111}
     section{padding-top:40px}
@@ -451,6 +579,7 @@
       <a href="#experience" class="hide-m" data-i18n="nav_exp">Experience</a>
       <a href="#research" data-i18n="nav_research">Research</a>
       <a href="#open-source" class="hide-m" data-i18n="nav_oss">Open source</a>
+      <a href="#notes" class="hide-m" data-i18n="nav_notes">Notes</a>
       <a href="#book" class="hide-m" data-i18n="nav_book">Book a call</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
@@ -538,6 +667,31 @@
         </div>
       </div>
     </div>
+
+    <div class="live-strip" id="live-strip">
+      <div class="live-head">
+        <span class="live-title"><i aria-hidden="true"></i><span id="live-title">Live from GitHub</span></span>
+        <span class="live-status" id="live-status" role="status" aria-live="polite">Checking GitHub…</span>
+      </div>
+      <div class="live-prs" id="live-prs">
+        <div class="live-pr">
+          <a href="https://github.com/kvcache-ai/Mooncake/pull/5755" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5755 ↗</span></a>
+          <div class="live-pr-meta"><span class="state-pill">LGTM · queued</span></div>
+        </div>
+        <div class="live-pr">
+          <a href="https://github.com/kvcache-ai/Mooncake/pull/5792" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5792 ↗</span></a>
+          <div class="live-pr-meta"><span class="state-pill">LGTM · queued</span></div>
+        </div>
+        <div class="live-pr">
+          <a href="https://github.com/volcengine/verl/pull/9035" target="_blank" rel="noopener">verl <span class="pr-no">PR #9035 ↗</span></a>
+          <div class="live-pr-meta"><span class="state-pill">in review</span></div>
+        </div>
+      </div>
+      <div class="live-activity" id="live-activity">
+        <span class="act-label">Latest public activity</span>
+        <a href="https://github.com/theraihanrakibb?tab=overview" target="_blank" rel="noopener">@theraihanrakibb on GitHub ↗</a>
+      </div>
+    </div>
   </div>
 
   <!-- ================= WORK ================= -->
@@ -565,6 +719,50 @@
           </div>
           <div class="bars" id="bench-bars"></div>
         </div>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="demo-head">
+          <h3 data-i18n="demo_h">Move the concurrency. See what was measured.</h3>
+          <span class="demo-setup" data-i18n="demo_setup">DeepSeek-V3.2 FP8 · 8× H200</span>
+        </div>
+        <div class="demo-control">
+          <div class="demo-control-top">
+            <label for="conc-slider" data-i18n="demo_label">Concurrency</label>
+            <span class="conc-value"><b id="conc-value">64</b> <span data-i18n="demo_unit">requests in flight</span></span>
+          </div>
+          <input type="range" class="conc-slider" id="conc-slider" min="1" max="256" step="1" value="64" aria-label="Concurrency, 1 to 256 requests in flight" />
+          <div class="conc-ticks" aria-hidden="true">
+            <span style="left:0">1</span>
+            <span class="tick-measured" style="left:18.75%" data-i18n="demo_tick_measured">32–64<br />measured</span>
+            <span class="tick-hide-s" style="left:50%">128</span>
+            <span style="left:100%">256</span>
+          </div>
+        </div>
+        <div class="demo-readouts">
+          <div class="readout">
+            <div class="r-label"><span data-i18n="demo_ttft">Time to first token</span><span class="kind-badge measured" id="badge-ttft">Measured</span></div>
+            <div class="r-value"><span id="demo-ttft">91</span> <small>ms</small></div>
+            <div class="bar-track"><div class="bar-fill hot" id="bar-ttft" style="width:33%"></div></div>
+          </div>
+          <div class="readout">
+            <div class="r-label"><span data-i18n="demo_tpot">Time per output token</span><span class="kind-badge measured" id="badge-tpot">Measured</span></div>
+            <div class="r-value"><span id="demo-tpot">36</span> <small>ms</small></div>
+            <div class="bar-track"><div class="bar-fill hot" id="bar-tpot" style="width:50%"></div></div>
+          </div>
+          <div class="readout">
+            <div class="r-label"><span data-i18n="demo_thr">Throughput</span><span class="kind-badge" id="badge-thr">Interpolated</span></div>
+            <div class="r-value"><span id="demo-thr">3.29</span> <small>req/s</small></div>
+            <div class="bar-track"><div class="bar-fill" id="bar-thr" style="width:25%"></div></div>
+          </div>
+        </div>
+        <p class="demo-note" data-i18n="demo_note">
+          The anchors are measured: <strong>91 ms TTFT and 36 ms per output token at 32–64
+          concurrency, 13.16 req/s at 256</strong>. Throughput between those points is a straight
+          interpolation, and TTFT/TPOT above 64 are a simple queueing model anchored at the
+          measured values, not measurements. I would rather label an estimate than dress it up
+          as a benchmark.
+        </p>
       </div>
 
       <div style="margin-top:56px">
@@ -716,7 +914,7 @@
       <div class="no" data-i18n="oss_no">04 / Open source</div>
       <div>
         <h2 data-i18n="oss_h">Upstream, in public</h2>
-        <p data-i18n="oss_p">Contributions to the serving stack I use every day. Statuses are as of December 2026.</p>
+        <p data-i18n="oss_p">Contributions to the serving stack I use every day. Live PR status is at the top of this page, pulled from GitHub when you opened it.</p>
       </div>
     </div>
     <div class="sec-body">
@@ -759,10 +957,38 @@
     </div>
   </section>
 
+  <!-- ================= NOTES ================= -->
+  <section id="notes">
+    <div class="sec-head">
+      <div class="no" data-i18n="notes_no">05 / Notes</div>
+      <div>
+        <h2 data-i18n="notes_h">Notes</h2>
+        <p data-i18n="notes_p">Short opinions, stated plainly. This is how I judge other people's numbers, and my own.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <article class="note-row">
+        <div class="idx">N.01</div>
+        <h3 data-i18n="note1_h">No command, it didn't happen.</h3>
+        <p data-i18n="note1_p">Every speed claim should ship with the exact command to rerun it. Hardware, model, batch size, the whole setup, not just the headline. <strong>If I cannot rerun your number, it is not a benchmark. It is ad copy.</strong></p>
+      </article>
+      <article class="note-row">
+        <div class="idx">N.02</div>
+        <h3 data-i18n="note2_h">Storytelling is not a product.</h3>
+        <p data-i18n="note2_p">Most AI startups are storytelling with a demo attached. The story gets you the meeting; it does not keep a single user when the thing is slow or wrong. <strong>Build something that works first.</strong> Then tell the story.</p>
+      </article>
+      <article class="note-row">
+        <div class="idx">N.03</div>
+        <h3 data-i18n="note3_h">Batch size 1 is not production.</h3>
+        <p data-i18n="note3_p">One user on an empty machine, measured against a system under real load, is not a comparison. Concurrency, batch size, and load change the answer more than most optimizations do. <strong>Report the conditions, or do not report the number.</strong></p>
+      </article>
+    </div>
+  </section>
+
   <!-- ================= SKILLS / EDUCATION ================= -->
   <section id="skills">
     <div class="sec-head">
-      <div class="no" data-i18n="skills_no">05 / Toolkit</div>
+      <div class="no" data-i18n="skills_no">06 / Toolkit</div>
       <div><h2 data-i18n="skills_h">Toolkit and education</h2></div>
     </div>
     <div class="sec-body">
@@ -835,7 +1061,7 @@
   <!-- ================= BOOKING ================= -->
   <section id="book">
     <div class="sec-head">
-      <div class="no" data-i18n="book_no">06 / Booking</div>
+      <div class="no" data-i18n="book_no">07 / Booking</div>
       <div>
         <h2 data-i18n="book_h">Book time with me</h2>
         <p data-i18n="book_p">This is my live calendar, fed directly by Google Calendar. Pick any free slot below and it books straight into my schedule — no back-and-forth over email.</p>
@@ -985,7 +1211,7 @@
     q_p: "当 KV 缓存迁移与专家并行流量共享同一网络时，拥塞是否会推迟长上下文智能体强化学习 rollout 中的下一个有效 GRPO batch？",
     q_p2: "在为它构建调度器之前，我想先测量这个问题是否真实存在。计划是先做出可运行的 SGLang + Mooncake 系统，再写论文。此前的工作包括：硕士论文的多模态深度伪造检测（EfficientNet + FFT、MFCC 与 Transformer 融合），以及本科论文中基于 Spark 与 CKKS 同态加密的分布式机密查询处理。",
     oss_no: "04 / 开源", oss_h: "在上游公开贡献",
-    oss_p: "为我每天使用的推理服务栈做贡献。状态截至 2026 年 12 月。",
+    oss_p: "为我每天使用的推理服务栈做贡献。PR 的实时状态在本页顶部，打开页面时直接从 GitHub 拉取。",
     oss1_p: "Transfer Engine 相关工作，服务于以 KV 缓存为中心的推理平台。两个 PR 均已获得<strong>维护者评审通过（LGTM）</strong>，正排队等待一项相关的上游变更。",
     oss_state: "已获 LGTM · 待合并", oss_state2: "评审中",
     oss2_p: "修复了 abort 被取消后 SGLang rollout 服务器的生成门永久关闭、导致后续 <strong>generate()</strong> 调用死锁的问题。新增失败暂停后的恢复处理、快速失败标志与回归测试。",
@@ -993,7 +1219,7 @@
     oss_view: "查看 PR ↗", oss_view2: "查看 PR ↗",
     oss4_h: "其他贡献",
     oss4_p: "在大模型推理服务生态中的评审、修复与较小贡献，以及我自己的基础设施项目。",
-    skills_no: "05 / 技能栈", skills_h: "技能栈与教育背景",
+    skills_no: "06 / 技能栈", skills_h: "技能栈与教育背景",
     col1_h: "大模型推理与系统", col1_l2: "KV 缓存架构", col1_l3: "预填充-解码分离", col1_l5: "连续批处理",
     col2_h: "GPU 与性能", col2_l2: "Triton 内核", col2_l6: "GEMM 优化",
     col3_h: "ML 与多模态", col3_l3: "扩散模型 / DiT", col3_l4: "多模态学习", col3_l5: "深度伪造检测",
@@ -1010,8 +1236,8 @@
     badge_rec: "推荐", copy: "复制", copy2: "复制", copy3: "复制",
     nwpu_label: "西北工业大学（学校邮箱）",
     book: "预约通话 ↗",
-    nav_book: "预约通话",
-    book_no: "06 / 预约",
+    nav_book: "预约通话", nav_notes: "随记",
+    book_no: "07 / 预约",
     book_h: "预约与我通话",
     book_p: "这是我的实时日历，直接由 Google 日历提供数据。在下方选择任意空闲时段即可预约成功，无需通过邮件来回确认时间。",
     book_live: "实时空闲时间 · Google 日历",
@@ -1027,6 +1253,20 @@
     book_loading: "正在加载我的实时日历…<br />如果页面一直空白，请使用“打开实时预约页面”按钮。",
     book_fallback: "日历没有显示？",
     book_fallback_link: "改在实时页面预约 ↗",
+    demo_h: "拖动并发，看看哪些是实测的。",
+    demo_setup: "DeepSeek-V3.2 FP8 · 8× H200",
+    demo_label: "并发", demo_unit: "个在途请求",
+    demo_tick_measured: "32–64<br />实测区间",
+    demo_ttft: "首 token 延迟", demo_tpot: "每输出 token 时间", demo_thr: "吞吐量",
+    demo_note: "锚点是实测的：<strong>32–64 并发下 TTFT 91 ms、每输出 token 36 ms；256 并发下吞吐量 13.16 req/s</strong>。两点之间的吞吐量是直线插值；64 并发以上的 TTFT/TPOT 是以实测值为锚点的简单排队模型，不是实测数据。我宁可把估算标清楚，也不把它包装成 benchmark。",
+    notes_no: "05 / 随记", notes_h: "随记",
+    notes_p: "简短的观点，直说。这是我评判别人数字的标准，也是评判自己数字的标准。",
+    note1_h: "没有复现命令，就等于没发生。",
+    note1_p: "每个速度宣称都应该附上可直接复现的命令。硬件、模型、batch size，整套条件都要给，不能只给标题数字。<strong>我无法复现的数字不是 benchmark，是广告文案。</strong>",
+    note2_h: "讲故事不是产品。",
+    note2_p: "大多数 AI 初创公司是讲故事，顺便附一个 demo。故事能帮你拿到会面机会；但当产品又慢又错时，它留不住任何一个用户。<strong>先做出能用的东西</strong>，再讲故事。",
+    note3_h: "batch size 为 1 不是生产环境。",
+    note3_p: "一个用户在空机器上测出的数字，和真实负载下的系统相比，不构成任何对比。并发、batch size 与负载对结果的影响，比大多数优化都大。<strong>要么报告测试条件，要么不要报告数字。</strong>",
     footer_mono: "大模型推理 · KV 缓存 · GPU 内核",
     back_top: "回到顶部 ↑"
   };
@@ -1185,6 +1425,269 @@
     });
   });
 
+  /* ---------------- live GitHub status + demo strings ---------------- */
+  var DYN = {
+    en: {
+      liveTitle: "Live from GitHub",
+      checking: "Checking GitHub…",
+      liveOk: "Live · fetched just now",
+      livePartial: "Live check partially unavailable · some statuses are last known (Dec 2026)",
+      liveFail: "Live check unavailable · showing last known status (Dec 2026)",
+      activity: "Latest public activity",
+      activityFallback: "@theraihanrakibb on GitHub ↗",
+      updated: "updated {t}",
+      justNow: "just now",
+      ago: "{n} {unit} ago",
+      units: [["minute", "minutes"], ["hour", "hours"], ["day", "days"], ["month", "months"], ["year", "years"]],
+      states: { open: "Open", merged: "Merged", closed: "Closed", draft: "Draft", lgtm: "LGTM · queued", review: "in review" },
+      verbs: {
+        push: "Pushed to", prOpened: "Opened a PR in", prClosed: "Closed a PR in",
+        prReopened: "Reopened a PR in", prMerged: "Merged a PR in",
+        review: "Reviewed a PR in", reviewComment: "Commented on a PR in",
+        comment: "Commented in", issueOpened: "Opened an issue in",
+        issueClosed: "Closed an issue in", created: "Created something in",
+        release: "Published a release in", active: "Active in"
+      },
+      measured: "Measured", interpolated: "Interpolated", modelled: "Modelled", estimate: "Estimate",
+      sliderLabel: "Concurrency, 1 to 256 requests in flight"
+    },
+    zh: {
+      liveTitle: "GitHub 实时状态",
+      checking: "正在查询 GitHub…",
+      liveOk: "实时 · 刚刚拉取",
+      livePartial: "实时查询部分不可用 · 部分状态为最近已知状态（2026 年 12 月）",
+      liveFail: "实时查询不可用 · 显示最近已知状态（2026 年 12 月）",
+      activity: "最新公开动态",
+      activityFallback: "在 GitHub 上查看 @theraihanrakibb ↗",
+      updated: "{t}更新",
+      justNow: "刚刚",
+      ago: "{n} {unit}前",
+      units: [["分钟", "分钟"], ["小时", "小时"], ["天", "天"], ["个月", "个月"], ["年", "年"]],
+      states: { open: "开放中", merged: "已合并", closed: "已关闭", draft: "草稿", lgtm: "已获 LGTM · 待合并", review: "评审中" },
+      verbs: {
+        push: "推送至", prOpened: "在以下仓库打开了 PR：", prClosed: "在以下仓库关闭了 PR：",
+        prReopened: "在以下仓库重新打开了 PR：", prMerged: "在以下仓库合并了 PR：",
+        review: "评审了以下仓库的 PR：", reviewComment: "评论了以下仓库的 PR：",
+        comment: "评论于", issueOpened: "在以下仓库打开了 issue：",
+        issueClosed: "在以下仓库关闭了 issue：", created: "在以下仓库创建了新内容：",
+        release: "在以下仓库发布了版本：", active: "活跃于"
+      },
+      measured: "实测", interpolated: "插值", modelled: "模型估算", estimate: "估算",
+      sliderLabel: "并发，1 至 256 个在途请求"
+    }
+  };
+
+  var PR_DEFS = [
+    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5755, fallbackState: "lgtm",
+      url: "https://github.com/kvcache-ai/Mooncake/pull/5755" },
+    { repoLabel: "Mooncake", apiRepo: "kvcache-ai/Mooncake", number: 5792, fallbackState: "lgtm",
+      url: "https://github.com/kvcache-ai/Mooncake/pull/5792" },
+    { repoLabel: "verl", apiRepo: "volcengine/verl", number: 9035, fallbackState: "review",
+      url: "https://github.com/volcengine/verl/pull/9035" }
+  ];
+  /* liveState: checking | ok | partial | fail; prData/activityData stay null until fetched */
+  var liveState = "checking";
+  var prData = [null, null, null];
+  var activityData = null;
+
+  function relTime(iso) {
+    var then = Date.parse(iso);
+    if (!then) return "";
+    var secs = Math.max(0, (Date.now() - then) / 1000);
+    var d = DYN[lang];
+    if (secs < 90) return d.justNow;
+    var steps = [60, 3600, 86400, 2592000, 31536000];
+    var i = 0;
+    while (i < steps.length - 1 && secs >= steps[i + 1]) i++;
+    var n = Math.max(1, Math.floor(secs / steps[i]));
+    return d.ago.replace("{n}", n).replace("{unit}", d.units[i][n === 1 ? 0 : 1]);
+  }
+
+  function renderLive() {
+    var d = DYN[lang];
+    document.getElementById("live-title").textContent = d.liveTitle;
+    document.getElementById("live-status").textContent =
+      liveState === "ok" ? d.liveOk :
+      liveState === "partial" ? d.livePartial :
+      liveState === "fail" ? d.liveFail : d.checking;
+
+    var wrap = document.getElementById("live-prs");
+    wrap.innerHTML = "";
+    PR_DEFS.forEach(function (def, idx) {
+      var data = prData[idx];
+      var box = document.createElement("div");
+      box.className = "live-pr";
+      var link = document.createElement("a");
+      link.href = def.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.appendChild(document.createTextNode(def.repoLabel + " "));
+      var no = document.createElement("span");
+      no.className = "pr-no";
+      no.textContent = "PR #" + def.number + " ↗";
+      link.appendChild(no);
+      box.appendChild(link);
+
+      var meta = document.createElement("div");
+      meta.className = "live-pr-meta";
+      var pill = document.createElement("span");
+      var stateKey = data ? data.stateKey : def.fallbackState;
+      pill.className = "state-pill" + (stateKey === "open" ? " open" : stateKey === "merged" ? " merged" : "");
+      pill.textContent = d.states[stateKey] || stateKey;
+      meta.appendChild(pill);
+      if (data && data.updatedAt) {
+        var upd = document.createElement("span");
+        upd.className = "live-updated";
+        upd.textContent = d.updated.replace("{t}", relTime(data.updatedAt));
+        meta.appendChild(upd);
+      }
+      box.appendChild(meta);
+      wrap.appendChild(box);
+    });
+
+    var act = document.getElementById("live-activity");
+    act.innerHTML = "";
+    var label = document.createElement("span");
+    label.className = "act-label";
+    label.textContent = d.activity;
+    act.appendChild(label);
+    if (activityData) {
+      var verb = document.createElement("span");
+      verb.textContent = (d.verbs[activityData.verb] || d.verbs.active) + (lang === "zh" ? "" : " ");
+      act.appendChild(verb);
+      var a = document.createElement("a");
+      a.href = activityData.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = activityData.repo + " ↗";
+      act.appendChild(a);
+      var when = document.createElement("span");
+      when.className = "live-updated";
+      when.textContent = relTime(activityData.createdAt);
+      act.appendChild(when);
+    } else {
+      var fa = document.createElement("a");
+      fa.href = "https://github.com/theraihanrakibb?tab=overview";
+      fa.target = "_blank";
+      fa.rel = "noopener";
+      fa.textContent = d.activityFallback;
+      act.appendChild(fa);
+    }
+  }
+
+  function fetchJson(url) {
+    var opts = { headers: { "Accept": "application/vnd.github+json" } };
+    var timer = null;
+    if ("AbortController" in window) {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    }
+    return fetch(url, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("GitHub API " + res.status);
+      return res.json();
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function activityVerb(ev) {
+    var action = ev.payload && ev.payload.action;
+    switch (ev.type) {
+      case "PushEvent": return "push";
+      case "PullRequestEvent":
+        if (action === "opened") return "prOpened";
+        if (action === "reopened") return "prReopened";
+        if (action === "closed") {
+          return ev.payload.pull_request && ev.payload.pull_request.merged ? "prMerged" : "prClosed";
+        }
+        return "active";
+      case "PullRequestReviewEvent": return "review";
+      case "PullRequestReviewCommentEvent": return "reviewComment";
+      case "IssueCommentEvent": return "comment";
+      case "IssuesEvent": return action === "closed" ? "issueClosed" : "issueOpened";
+      case "CreateEvent": return "created";
+      case "ReleaseEvent": return "release";
+      default: return null; /* stars/forks etc. are not shown as activity */
+    }
+  }
+
+  function fetchLive() {
+    if (!window.fetch) { liveState = "fail"; renderLive(); return; }
+    var jobs = PR_DEFS.map(function (def) {
+      return fetchJson("https://api.github.com/repos/" + def.apiRepo + "/pulls/" + def.number);
+    });
+    jobs.push(fetchJson("https://api.github.com/users/theraihanrakibb/events/public?per_page=30"));
+    Promise.allSettled(jobs).then(function (results) {
+      var okCount = 0;
+      PR_DEFS.forEach(function (def, idx) {
+        var r = results[idx];
+        if (r.status === "fulfilled" && r.value && r.value.state) {
+          okCount++;
+          prData[idx] = {
+            stateKey: r.value.merged_at ? "merged" :
+                      r.value.state === "closed" ? "closed" :
+                      r.value.draft ? "draft" : "open",
+            updatedAt: r.value.updated_at
+          };
+        }
+      });
+      var evResult = results[results.length - 1];
+      if (evResult.status === "fulfilled" && Array.isArray(evResult.value)) {
+        for (var i = 0; i < evResult.value.length; i++) {
+          var ev = evResult.value[i];
+          var verb = activityVerb(ev);
+          if (verb && ev.repo && ev.repo.name) {
+            okCount++;
+            var prUrl = ev.payload && ev.payload.pull_request && ev.payload.pull_request.html_url;
+            activityData = {
+              verb: verb,
+              repo: ev.repo.name,
+              url: prUrl || ("https://github.com/" + ev.repo.name),
+              createdAt: ev.created_at
+            };
+            break;
+          }
+        }
+      }
+      liveState = okCount === jobs.length ? "ok" : okCount > 0 ? "partial" : "fail";
+      renderLive();
+    });
+  }
+
+  /* ---------------- interactive concurrency demo ----------------
+     Anchors measured on DeepSeek-V3.2 FP8, 8x H200 (see ledger):
+     TTFT 91 ms and TPOT 36 ms at 32-64 concurrency; throughput
+     13.16 req/s at 256. Throughput is linearly interpolated to the
+     256 anchor; TTFT/TPOT above 64 use a simple queueing model
+     anchored at the measured values. Both are labelled in the UI. */
+  var concSlider = document.getElementById("conc-slider");
+  function setReadout(valueId, badgeId, barId, text, kind, pct) {
+    document.getElementById(valueId).textContent = text;
+    var badge = document.getElementById(badgeId);
+    badge.textContent = DYN[lang][kind];
+    badge.className = "kind-badge" + (kind === "measured" ? " measured" : "");
+    var bar = document.getElementById(barId);
+    bar.style.width = Math.max(2, Math.min(100, pct)) + "%";
+    bar.className = "bar-fill" + (kind === "measured" ? " hot" : "");
+  }
+  function renderDemo() {
+    var c = parseInt(concSlider.value, 10) || 64;
+    document.getElementById("conc-value").textContent = c;
+    concSlider.setAttribute("aria-label", DYN[lang].sliderLabel);
+    var t = c > 64 ? (c - 64) / 192 : 0;
+    var ttft = 91 * (1 + 2 * t * t);
+    var tpot = 36 * (1 + t * t);
+    var thr = 13.16 * c / 256;
+    var latencyKind = c >= 32 && c <= 64 ? "measured" : c < 32 ? "estimate" : "modelled";
+    setReadout("demo-ttft", "badge-ttft", "bar-ttft", String(Math.round(ttft)), latencyKind, ttft / 273 * 100);
+    setReadout("demo-tpot", "badge-tpot", "bar-tpot", String(Math.round(tpot)), latencyKind, tpot / 72 * 100);
+    setReadout("demo-thr", "badge-thr", "bar-thr", thr.toFixed(2), c === 256 ? "measured" : "interpolated", c / 256 * 100);
+  }
+  concSlider.addEventListener("input", renderDemo);
+
   /* ---------------- theme ---------------- */
   var themeBtn = document.getElementById("theme-btn");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -1217,12 +1720,15 @@
     langZhBtn.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
     applyTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
     renderBench(currentBench);
+    renderLive();
+    renderDemo();
     if (save) { try { localStorage.setItem("raihan-lang", lang); } catch (e) {} }
   }
   langEnBtn.addEventListener("click", function () { applyLang("en", true); });
   langZhBtn.addEventListener("click", function () { applyLang("zh", true); });
 
   applyLang(lang, false);
+  fetchLive();
 
   /* ---------------- copy email ---------------- */
   var copyNote = document.getElementById("copy-note");
@@ -1258,7 +1764,7 @@
         }
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    ["work", "experience", "research", "open-source", "book", "contact"].forEach(function (id) {
+    ["work", "experience", "research", "open-source", "notes", "book", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) observer.observe(el);
     });
