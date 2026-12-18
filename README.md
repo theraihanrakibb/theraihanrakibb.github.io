@@ -2,7 +2,7 @@
 
 A bilingual portfolio covering LLM inference, KV-cache systems, GPU kernels, and open-source contributions.
 
-[Live portfolio](https://theraihanrakibb.github.io/) · [GitHub profile](https://github.com/theraihanrakibb) · [Technical résumé](Raihan_Technical_Resume.pdf)
+[Live portfolio](https://theraihanrakibb.github.io/) · [GitHub profile](https://github.com/theraihanrakibb) · [Technical Resume](Raihan_Technical_Resume.pdf)
 
 ## Repository layout
 
