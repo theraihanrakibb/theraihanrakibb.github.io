@@ -12,7 +12,7 @@ Personal portfolio website for **MD RAKIBUL ISLAM RAIHAN** — ML Systems Engine
 - Animated hero with profile photo, availability pill, and a typed rotating-role effect.
 - Impact stats strip (KV-cache hit rate, TTFT reduction, FP4 memory, OSS repos) + scroll-reveal transitions.
 - **11 projects** rendered from a data array with filter chips (10 AI-infra repos + a C compiler).
-- Education cards linking both theses; Research section featuring NVFP4-DiT and both theses.
+- Education cards linking both theses; Research section featuring SpeechVideo-Q and both theses.
 - Open Graph / Twitter Card meta, inline SVG favicon, responsive layout.
 
 ## Structure
@@ -58,4 +58,4 @@ Deployed on **GitHub Pages**. Push to the `main` branch — changes go live with
 ## Related
 
 - Profile: [@theraihanrakibb](https://github.com/theraihanrakibb)
-- Research: [NVFP4-DiT](https://github.com/theraihanrakibb/nvfp4-dit) · [M.Eng. Thesis](https://github.com/theraihanrakibb/deepfake-av-detector) · [B.Eng. Thesis](https://github.com/theraihanrakibb/spark-ckks-query)
+- Research: [SpeechVideo-Q](https://github.com/theraihanrakibb/SpeechVideo-Q) · [M.Eng. Thesis](https://github.com/theraihanrakibb/deepfake-av-detector) · [B.Eng. Thesis](https://github.com/theraihanrakibb/spark-ckks-query)
