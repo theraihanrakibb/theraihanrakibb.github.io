@@ -768,11 +768,11 @@
       <div class="live-prs" id="live-prs">
         <div class="live-pr">
           <a href="https://github.com/kvcache-ai/Mooncake/pull/5755" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5755 ↗</span></a>
-          <div class="live-pr-meta"><span class="state-pill">Maintainer approved · awaiting merge</span></div>
+          <div class="live-pr-meta"><span class="state-pill">Open · stacked behind #4792</span></div>
         </div>
         <div class="live-pr">
           <a href="https://github.com/kvcache-ai/Mooncake/pull/5792" target="_blank" rel="noopener">Mooncake <span class="pr-no">PR #5792 ↗</span></a>
-          <div class="live-pr-meta"><span class="state-pill">Maintainer approved · awaiting merge</span></div>
+          <div class="live-pr-meta"><span class="state-pill">Open · stacked behind #4792</span></div>
         </div>
         <div class="live-pr">
           <a href="https://github.com/volcengine/verl/pull/9035" target="_blank" rel="noopener">verl <span class="pr-no">PR #9035 ↗</span></a>
@@ -949,7 +949,7 @@
             <li data-i18n="j3_l1">Three-tier KV-cache offloading over Mooncake RDMA for Qwen3.5/3.6-27B at 32K+ context: <strong>8.3× TTFT reduction, 92% hit rate</strong></li>
             <li data-i18n="j3_l2">Raised stable serving concurrency <strong>33% (192 → 256)</strong> with 2+2 GPU prefill–decode disaggregation, RadixAttention prefix caching, and continuous batching</li>
             <li data-i18n="j3_l3">Modified SGLang cache internals (<span class="mono">kvcacheio.py</span>, <span class="mono">memory_pool_host.py</span>, <span class="mono">hi_mamba_radix_cache.py</span>) for hybrid-attention workloads</li>
-            <li data-i18n="j3_l4">Deployed Qwen3-235B-A22B-FP8 on 2× H200; benchmarked DeepSeek-V3.2 FP8 on 8× H200 at <strong>91 ms TTFT, 13.16 req/s</strong> at 256 concurrency</li>
+            <li data-i18n="j3_l4">Deployed Qwen3-235B-A22B-FP8 on 2× H200. DeepSeek-V3.2 FP8 on 8× H200: <strong>91 ms TTFT</strong> at 32–64 concurrent requests; <strong>13.16 req/s</strong> at 256.</li>
           </ul>
         </div>
       </article>
@@ -999,14 +999,23 @@
       <article class="oss-row">
         <h3>Mooncake
           <span class="oss-prs">
+            <a href="https://github.com/kvcache-ai/Mooncake/pull/6426" target="_blank" rel="noopener">PR #6426 ↗</a>
+          </span>
+        </h3>
+        <p data-i18n="oss_6426">Added opt-in p50/p95 latency reporting to pgbench.</p>
+        <div class="oss-actions"><span class="oss-state" data-i18n="oss_6426_state">Merged</span></div>
+      </article>
+      <article class="oss-row">
+        <h3>Mooncake
+          <span class="oss-prs">
             <a href="https://github.com/kvcache-ai/Mooncake/pull/5755" target="_blank" rel="noopener">PR #5755 ↗</a>
             <a href="https://github.com/kvcache-ai/Mooncake/pull/5792" target="_blank" rel="noopener">PR #5792 ↗</a>
           </span>
         </h3>
-        <p data-i18n="oss1_p">Transfer Engine work in the KV-cache-centric serving platform. Both PRs have been <strong>reviewed and approved by a maintainer</strong> and are awaiting merge behind a related upstream change.</p>
+        <p data-i18n="oss1_p">Hierarchical AllReduce and host identity for Mooncake process groups. Both PRs are still open and depend on upstream PR #4792.</p>
         <div class="oss-actions">
           <a class="oss-link" href="https://github.com/kvcache-ai/Mooncake/pull/5755" target="_blank" rel="noopener" data-i18n="oss_view3">View PR ↗</a>
-          <span class="oss-state" id="oss-state-mooncake" data-i18n="oss_state">Maintainer approved · awaiting merge</span>
+          <span class="oss-state" id="oss-state-mooncake" data-i18n="oss_state">Open · stacked behind #4792</span>
         </div>
       </article>
       <article class="oss-row">
@@ -1172,7 +1181,7 @@
           <dl class="book-facts">
             <div><dt data-i18n="book_f1">Duration</dt><dd data-i18n="book_f1v">30 minutes</dd></div>
             <div><dt data-i18n="book_f2">Days</dt><dd data-i18n="book_f2v">Monday – Friday</dd></div>
-            <div><dt data-i18n="book_f3">Hours</dt><dd>09:00 – 22:00</dd></div>
+            <div><dt data-i18n="book_f3">Hours</dt><dd data-i18n="book_f3v">See the live calendar for available times.</dd></div>
             <div><dt data-i18n="book_f4">Notice</dt><dd data-i18n="book_f4v">At least 4 hours ahead</dd></div>
             <div><dt data-i18n="book_f5">Book up to</dt><dd data-i18n="book_f5v">60 days out</dd></div>
           </dl>
@@ -1290,7 +1299,7 @@
     j3_l1: "基于 Mooncake RDMA 为 Qwen3.5/3.6-27B 在 32K+ 上下文下构建三级 KV 缓存卸载：<strong>TTFT 降低 8.3 倍，命中率 92%</strong>",
     j3_l2: "通过 2+2 GPU 预填充-解码分离、RadixAttention 前缀缓存与连续批处理，将稳定推理并发提升 <strong>33%（192 → 256）</strong>",
     j3_l3: "改造 SGLang 缓存内部实现（<span class=\"mono\">kvcacheio.py</span>、<span class=\"mono\">memory_pool_host.py</span>、<span class=\"mono\">hi_mamba_radix_cache.py</span>），支持混合注意力负载",
-    j3_l4: "在 2× H200 上部署 Qwen3-235B-A22B-FP8；在 8× H200 上测试 DeepSeek-V3.2 FP8，256 并发下 <strong>TTFT 91 ms、13.16 req/s</strong>",
+    j3_l4: "在 2× H200 上部署 Qwen3-235B-A22B-FP8。在 8× H200 上测试 DeepSeek-V3.2 FP8：32–64 并发时的 TTFT 为 <strong>91 ms</strong>；256 并发时的吞吐量为 <strong>13.16 req/s</strong>。",
     res_no: "03 / 研究", res_h: "研究",
     res_p: "让多模态模型便宜到可以真正上线服务。两条研究线背后是同一个低精度问题。",
     paper_h: "SpeechVideo-Q：语音驱动视频扩散中音频条件的量化敏感性",
@@ -1300,8 +1309,9 @@
     q_p2: "在为它构建调度器之前，我想先测量这个问题是否真实存在。计划是先做出可运行的 SGLang + Mooncake 系统，再写论文。此前的工作包括：硕士论文的多模态深度伪造检测（EfficientNet + FFT、MFCC 与 Transformer 融合），以及本科论文中基于 Spark 与 CKKS 同态加密的分布式机密查询处理。",
     oss_no: "04 / 开源", oss_h: "在上游公开贡献",
     oss_p: "为我每天使用的推理服务栈做贡献。PR 的实时状态在本页顶部，打开页面时直接从 GitHub 拉取。",
-    oss1_p: "Transfer Engine 相关工作，服务于以 KV 缓存为中心的推理平台。两个 PR 均已<strong>通过维护者评审并获批准</strong>，正等待一项相关的上游变更后合并。",
-    oss_state: "维护者已批准 · 待合并", oss_state2: "评审中",
+    oss1_p: "为 Mooncake 进程组实现分层 AllReduce 和主机标识。两个 PR 均尚未合并，依赖上游 PR #4792。",
+    oss_state: "开放中 · 等待 #4792", oss_state2: "评审中",
+    oss_6426: "为 pgbench 添加可选的 p50/p95 延迟统计。", oss_6426_state: "已合并",
     oss2_p: "修复了 abort 被取消后 SGLang rollout 服务器的生成门永久关闭、导致后续 <strong>generate()</strong> 调用死锁的问题。新增失败暂停后的恢复处理、快速失败标志与回归测试。",
     oss3_p: "为全部七种 KV 缓存淘汰优先级策略（LRU、FIFO、LFU、MRU、FILO、Priority、SLRU）编写不依赖服务器的单元测试，覆盖排序、并列处理与 SLRU 分段。",
     oss_view: "查看 PR ↗", oss_view2: "查看 PR ↗", oss_view3: "查看 PR ↗",
@@ -1335,7 +1345,7 @@
     book_intro: "页面只显示空闲时段。某个时间被预约后，它会自动从其他人可选择的时间中消失。",
     book_f1: "时长", book_f1v: "30 分钟",
     book_f2: "日期", book_f2v: "周一至周五",
-    book_f3: "时间",
+    book_f3: "时间", book_f3v: "可预约时间以实时日历为准。",
     book_f4: "提前预约", book_f4v: "至少提前 4 小时",
     book_f5: "可预约范围", book_f5v: "未来 60 天内",
     book_btn: "打开实时预约页面 ↗",
@@ -1523,7 +1533,7 @@
       justNow: "just now",
       ago: "{n} {unit} ago",
       units: [["minute", "minutes"], ["hour", "hours"], ["day", "days"], ["month", "months"], ["year", "years"]],
-      states: { open: "Open", merged: "Merged", closed: "Closed", draft: "Draft", approved: "Maintainer approved · awaiting merge", review: "In review" },
+      states: { open: "Open", merged: "Merged", closed: "Closed", draft: "Draft", approved: "Open · stacked behind #4792", review: "In review" },
       verbs: {
         push: "Pushed to", prOpened: "Opened a PR in", prClosed: "Closed a PR in",
         prReopened: "Reopened a PR in", prMerged: "Merged a PR in",
@@ -1543,7 +1553,7 @@
       justNow: "刚刚",
       ago: "{n} {unit}前",
       units: [["分钟", "分钟"], ["小时", "小时"], ["天", "天"], ["个月", "个月"], ["年", "年"]],
-      states: { open: "开放中", merged: "已合并", closed: "已关闭", draft: "草稿", approved: "维护者已批准 · 待合并", review: "评审中" },
+      states: { open: "开放中", merged: "已合并", closed: "已关闭", draft: "草稿", approved: "开放中 · 等待 #4792", review: "评审中" },
       verbs: {
         push: "推送至", prOpened: "在以下仓库打开了 PR：", prClosed: "在以下仓库关闭了 PR：",
         prReopened: "在以下仓库重新打开了 PR：", prMerged: "在以下仓库合并了 PR：",
@@ -1607,7 +1617,7 @@
       meta.className = "live-pr-meta";
       var pill = document.createElement("span");
       /* While a PR is still open, keep the richer known label
-         ("Maintainer approved · awaiting merge", "In review");
+         ("Open · stacked behind #4792", "In review");
          live data takes over once it merges or closes. */
       var stateKey = data && data.stateKey !== "open" ? data.stateKey : def.fallbackState;
       pill.className = "state-pill" + (stateKey === "open" ? " open" : stateKey === "merged" ? " merged" : "");
