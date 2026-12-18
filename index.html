@@ -756,7 +756,7 @@
         <div class="metric">
           <div class="num">3.2<small>×</small></div>
           <div class="what" data-i18n="m4w">Kernel speedup vs FP16</div>
-          <div class="ctx" data-i18n="m4c">FP4-packed Triton kernels for NVFP4-DiT, on H100</div>
+          <div class="ctx" data-i18n="m4c">FP4-packed Triton kernels for video diffusion on H100</div>
         </div>
       </div>
     </div>
@@ -800,7 +800,7 @@
         <div class="ledger-tabs" role="tablist" aria-label="Benchmarks">
           <button role="tab" id="tab-qwen" aria-selected="true" aria-controls="panel" data-key="qwen" data-i18n="tab_qwen">Long-context serving</button>
           <button role="tab" id="tab-deepseek" aria-selected="false" aria-controls="panel" data-key="deepseek">DeepSeek-V3.2</button>
-          <button role="tab" id="tab-dit" aria-selected="false" aria-controls="panel" data-key="dit" data-i18n="tab_dit">NVFP4-DiT kernels</button>
+          <button role="tab" id="tab-dit" aria-selected="false" aria-controls="panel" data-key="dit" data-i18n="tab_dit">FP4 video diffusion kernels</button>
         </div>
         <div class="ledger-panel" id="panel" role="tabpanel" aria-labelledby="tab-qwen">
           <div>
@@ -967,25 +967,9 @@
     </div>
     <div class="sec-body">
       <article class="paper">
-        <div class="venue" data-i18n="paper_venue">IEEE TNNLS · under review · first author</div>
-        <h3 data-i18n="paper_h">NVFP4-DiT: 4-bit audio-guided video diffusion</h3>
-        <p data-i18n="paper_p1">
-          Video diffusion transformers are memory-bound before they are compute-bound. NVFP4-DiT
-          packs weights and activations into FP4 with custom Triton kernels, cutting memory
-          <strong>4×</strong> and running <strong>3.2× faster than FP16</strong> (2.1× over a naive FP4
-          baseline) at competitive quality.
-        </p>
-        <p data-i18n="paper_p2">
-          The systems side matters as much as the arithmetic: a vLLM-style serving scheduler with
-          frame-level paged attention and dynamic frame batching, so the quantized model is
-          actually servable, not just small.
-        </p>
-        <div class="facts">
-          <span data-i18n="fact1">Memory <b>4× smaller</b></span>
-          <span data-i18n="fact2">Speed <b>3.2× vs FP16</b></span>
-          <span data-i18n="fact3">Hardware <b>H100</b></span>
-          <span data-i18n="fact4">Evaluated on <b>WebVid-10M · VGGSound · UCF-101</b></span>
-        </div>
+        <h3 data-i18n="paper_h">SpeechVideo-Q: Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion</h3>
+        <p data-i18n="paper_p1">Studies whether keeping audio-conditioning layers at higher precision preserves lip sync under the same weight-memory budget.</p>
+        <p><a href="https://github.com/theraihanrakibb/SpeechVideo-Q">SpeechVideo-Q on GitHub</a></p>
       </article>
 
       <div class="question">
@@ -1262,11 +1246,11 @@
     m1w: "KV 缓存命中率", m1c: "三级卸载，Qwen3.5/3.6-27B，32K+ 上下文",
     m2w: "首 token 延迟提速", m2c: "55s → 6.7s，4× A800-80GB，Mooncake RDMA",
     m3w: "稳定并发", m3c: "2+2 预填充-解码分离，+33%",
-    m4w: "内核加速（vs FP16）", m4c: "面向 NVFP4-DiT 的 FP4 打包 Triton 内核，H100",
+    m4w: "内核加速（vs FP16）", m4c: "视频扩散的 FP4 打包 Triton 内核，H100",
     work_no: "01 / 工作",
     work_h: "数字背后，附上真实负载",
     work_p: "没有测试条件的 benchmark 意义不大。以下是我能负责的三个系统成果，每项都标注了硬件与条件。",
-    tab_qwen: "长上下文推理服务", tab_dit: "NVFP4-DiT 内核",
+    tab_qwen: "长上下文推理服务", tab_dit: "FP4 视频扩散内核",
     w1_tag: "<a class=\"org-link\" href=\"https://infix.io\" target=\"_blank\" rel=\"noopener\">InfiX.ai</a> · 生产环境推理服务",
     w1_h: "三级 KV 缓存卸载",
     w1_p: "长上下文请求本可复用前缀，却在反复重算。我基于 Mooncake RDMA 构建了 GPU HBM → CPU DRAM → SSD 三级卸载，并改造 SGLang 的缓存与内存池内部实现，以支持跨版本的混合注意力负载。",
@@ -1309,12 +1293,8 @@
     j3_l4: "在 2× H200 上部署 Qwen3-235B-A22B-FP8；在 8× H200 上测试 DeepSeek-V3.2 FP8，256 并发下 <strong>TTFT 91 ms、13.16 req/s</strong>",
     res_no: "03 / 研究", res_h: "研究",
     res_p: "让多模态模型便宜到可以真正上线服务。两条研究线背后是同一个低精度问题。",
-    paper_venue: "IEEE TNNLS · 审稿中 · 第一作者",
-    paper_h: "NVFP4-DiT：4 比特音频引导视频扩散模型",
-    paper_p1: "视频扩散 Transformer 先受限于内存，其次才是算力。NVFP4-DiT 用自定义 Triton 内核将权重与激活打包为 FP4，内存减少 <strong>4 倍</strong>，速度达到 FP16 的 <strong>3.2 倍</strong>（朴素 FP4 基线的 2.1 倍），同时保持有竞争力的生成质量。",
-    paper_p2: "系统层面与算术同等重要：类 vLLM 的推理调度器，支持帧级分页注意力与动态帧批处理，让量化后的模型真正可服务，而不只是体积小。",
-    fact1: "内存 <b>缩小 4 倍</b>", fact2: "速度 <b>FP16 的 3.2 倍</b>",
-    fact3: "硬件 <b>H100</b>", fact4: "评测 <b>WebVid-10M · VGGSound · UCF-101</b>",
+    paper_h: "SpeechVideo-Q：语音驱动视频扩散中音频条件的量化敏感性",
+    paper_p1: "研究在相同的权重内存预算下，保留音频条件层的较高精度能否维持唇形同步。",
     q_h: "我正在研究的问题",
     q_p: "当 KV 缓存迁移与专家并行流量共享同一网络时，拥塞是否会推迟长上下文智能体强化学习 rollout 中的下一个有效 GRPO batch？",
     q_p2: "在为它构建调度器之前，我想先测量这个问题是否真实存在。计划是先做出可运行的 SGLang + Mooncake 系统，再写论文。此前的工作包括：硕士论文的多模态深度伪造检测（EfficientNet + FFT、MFCC 与 Transformer 融合），以及本科论文中基于 Spark 与 CKKS 同态加密的分布式机密查询处理。",
@@ -1405,8 +1385,8 @@
         ]
       },
       dit: {
-        title: "NVFP4-DiT, FP4-packed Triton kernels",
-        setup: "H100 · audio-guided video diffusion · IEEE TNNLS, under review",
+        title: "FP4 video diffusion kernels",
+        setup: "H100 · audio-guided video diffusion",
         body: "Custom FP4 Triton kernels for a video diffusion transformer: 4× less memory than FP16 and 3.2× the speed, holding quality on WebVid-10M, VGGSound, and UCF-101. A vLLM-style scheduler with frame-level paged attention makes the quantized model servable.",
         note: "Speedup is against FP16; 2.1× against a naive FP4 baseline.",
         bars: [
@@ -1441,8 +1421,8 @@
         ]
       },
       dit: {
-        title: "NVFP4-DiT，FP4 打包 Triton 内核",
-        setup: "H100 · 音频引导视频扩散 · IEEE TNNLS 审稿中",
+        title: "FP4 视频扩散内核",
+        setup: "H100 · 音频引导视频扩散",
         body: "面向视频扩散 Transformer 的自定义 FP4 Triton 内核：内存仅为 FP16 的四分之一，速度为 3.2 倍，在 WebVid-10M、VGGSound 与 UCF-101 上保持生成质量。类 vLLM 调度器配合帧级分页注意力，让量化模型真正可服务。",
         note: "加速比以 FP16 为基准；相对朴素 FP4 基线为 2.1 倍。",
         bars: [
