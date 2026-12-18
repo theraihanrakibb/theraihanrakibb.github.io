@@ -1,61 +1,24 @@
-# Online Portfolio
+# Raihan | ML Systems Portfolio
 
-Personal portfolio website for **MD RAKIBUL ISLAM RAIHAN** — ML Systems Engineer targeting 2027 New Grad roles in **LLM Inference / Multimodal AI** across Mainland China & Hong Kong (MNC & global AI R&D).
+A bilingual portfolio covering LLM inference, KV-cache systems, GPU kernels, and open-source contributions.
 
-🔗 **Live site:** https://theraihanrakibb.github.io/
+[Live portfolio](https://theraihanrakibb.github.io/) · [GitHub profile](https://github.com/theraihanrakibb) · [Technical résumé](Raihan_Technical_Resume.pdf)
 
-## Highlights
+## Repository layout
 
-- **Single-file `index.html`** — all markup, inline `<style>`, and inline `<script>`. No build step, zero runtime dependencies.
-- **Bilingual** 🇬🇧 / 🇨🇳 EN / 中文 toggle with `localStorage` persistence.
-- **Dark / light theme** toggle.
-- Animated hero with profile photo, availability pill, and a typed rotating-role effect.
-- Impact stats strip (KV-cache hit rate, TTFT reduction, FP4 memory, OSS repos) + scroll-reveal transitions.
-- **11 projects** rendered from a data array with filter chips (10 AI-infra repos + a C compiler).
-- Education cards linking both theses; Research section featuring SpeechVideo-Q and both theses.
-- Open Graph / Twitter Card meta, inline SVG favicon, responsive layout.
-
-## Structure
-
-- `index.html` — the entire site (markup + styles + logic).
-- `assets/Raihan.png` — profile photo.
-- `assets/og-image.png` — 1200×630 social preview image.
-- `assets/images/nwpu-seal.png` — Northwestern Polytechnical University seal shown on the education cards.
-- `assets/images/nwpu-logo-dark.png` / `nwpu-logo-white.png` — Transparent NWPU wordmark (navy for light theme, white for dark theme) used in this README via a dark-mode `<picture>` switch.
-- `assets/resume/Raihan_Technical_Resume.pdf` — technical / MLSys resume (English only, 1 page, no photo).
-- `assets/resume/Raihan_Research_Resume.pdf` — research / PhD academic CV (English only, 2 pages, no photo).
-- Education cards link the official labs: [ASLP@NPU](https://www.npu-aslp.org/) (M.Eng.) and [NWPU HCP Innovation Center](https://hcps.nwpu.edu.cn/#) (B.Eng.).
+- `index.html`: portfolio homepage, benchmark demo, and booking section.
+- `project.html`: engineering case-study page.
+- `assets/`, `css/`, `js/`: supporting site files.
+- `gen_og.py`: social preview image generator.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve it statically:
-
 ```bash
 python -m http.server 8000
-# then visit http://localhost:8000
 ```
 
-## Deployment
+Open `http://localhost:8000`. GitHub Pages deploys from `main`; check [Actions](https://github.com/theraihanrakibb/theraihanrakibb.github.io/actions) for deployment status.
 
-Deployed on **GitHub Pages**. Push to the `main` branch — changes go live within ~1 minute.
+## Related work
 
-## Education
-
-<p align="center">
-  <a href="https://www.nwpu.edu.cn/" title="Northwestern Polytechnical University (NWPU)"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/images/nwpu-logo-white.png">
-    <img src="assets/images/nwpu-logo-dark.png" width="340" alt="Northwestern Polytechnical University (NWPU)" />
-  </picture></a>
-  <br/>
-  <b><a href="https://www.nwpu.edu.cn/">Northwestern Polytechnical University (NWPU)</a></b> · Xi'an, China · 985 / 211
-</p>
-
-- **M.Eng. in Software Engineering** — School of Software, Northwestern Polytechnical University (NWPU), Sep 2024 – Jul 2027 · GPA 88/100 (Top 1%).
-  Thesis: [Detecting Deepfake Video by a Multimodal Audio-Visual Framework with Temporal Inconsistencies](https://github.com/theraihanrakibb/deepfake-av-detector)
-- **B.Eng. in Computer Science & Technology** — School of Computer Science, Northwestern Polytechnical University (NWPU), Sep 2020 – Jul 2024 · GPA 85/100 (Top 1%).
-  Thesis: [Design and Implementation of a Distributed Confidential Query Protocol for Spark](https://github.com/theraihanrakibb/spark-ckks-query)
-
-## Related
-
-- Profile: [@theraihanrakibb](https://github.com/theraihanrakibb)
-- Research: [SpeechVideo-Q](https://github.com/theraihanrakibb/SpeechVideo-Q) · [M.Eng. Thesis](https://github.com/theraihanrakibb/deepfake-av-detector) · [B.Eng. Thesis](https://github.com/theraihanrakibb/spark-ckks-query)
+[SpeechVideo-Q](https://github.com/theraihanrakibb/SpeechVideo-Q) · [Master’s thesis](https://github.com/theraihanrakibb/deepfake-av-detector) · [Bachelor’s thesis](https://github.com/theraihanrakibb/spark-ckks-query)
